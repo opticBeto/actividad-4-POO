@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Básica</title>
+</head>
+<body>
+  <h1>Calculadora Básica</h1>
+
+  <!-- Formulario para ingresar los dos números -->
+  <form id="formReto">
+    <label>Ingrese el primer número:</label>
+    <input type="number" id="num1"><br><br>
+    <label>Ingrese el segundo número:</label>
+    <input type="number" id="num2"><br><br>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <!-- resultados -->
+  <div id="resultadoReto"></div>
+
+  <script>
+    //determina si un número es positivo, negativo o cero (tradicional)
+    function signo(n){
+      if(n > 0) return "positivo";
+      else if(n < 0) return "negativo";
+      else return "cero";
+    }
+
+    //calcula suma y resta (anonima)
+    let operaciones = function(a, b){
+      return {
+        suma: a + b,
+        resta: a - b
+      };
+    };
+
+    //calcula multiplicación (arrow)
+    let multiplicacion = (a, b) => a * b;
+
+    // Función Principal (Tradicional): llama a todas las funciones y organiza resultados
+    function principal(){
+      // Obtener valores de los inputs
+      let num1 = parseFloat(document.getElementById("num1").value);
+      let num2 = parseFloat(document.getElementById("num2").value);
+
+      // Llamar a las funciones
+      let resultadoSigno1 = signo(num1);
+      let resultadoSigno2 = signo(num2);
+      let op = operaciones(num1, num2);
+      let resultadoMultiplicacion = multiplicacion(num1, num2);
+
+      // Mostrar resultados en pantalla usando innerHTML
+      document.getElementById("resultadoReto").innerHTML = `
+        <h3>Resultados:</h3>
+        <p>El primer número (${num1}) es ${resultadoSigno1}</p>
+        <p>El segundo número (${num2}) es ${resultadoSigno2}</p>
+        <p>Suma: ${op.suma}</p>
+        <p>Resta: ${op.resta}</p>
+        <p>Multiplicación: ${resultadoMultiplicacion}</p>
+      `;
+    }
+
+    // Evento del formulario
+    document.getElementById("formReto").addEventListener("submit", function(e){
+      e.preventDefault(); // Evita recargar la página
+      principal(); // Llama a la función principal
+    });
+  </script>
+</body>
+</html>
